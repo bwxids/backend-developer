@@ -5,13 +5,15 @@ cukup bagian yang penting.
 
 ## Tools yang dipakai
 
-- (mis. Claude Code / Cursor / Copilot / ChatGPT, beserta model jika tahu)
+- Claude Code (ekstensi VS Code), model Claude Opus 5.5, dengan skill `ponytail` level lite
+  (perubahan sekecil mungkin yang tetap lengkap).
 
 ## Prompt penting
 
 | # | Tujuan | Ringkasan prompt | Hasil |
 | --- | --- | --- | --- |
-| 1 | | | |
+| 1 | Orientasi awal | `/ponytail lite` — "Baca ketentuan pada file README.md dan catat prompt penting dan koreksi yang saya lakukan terhadap anda di AI_LOG.md." | AI membaca README, AGENTS.md, DECISIONS.md; mengisi bagian Tools dan log ini. |
+| 2 | Perencanaan | "baca docs/requirements.md dan buat rencana implementasi" | AI membaca requirements + seluruh kode; menemukan bug `Program.Aktif` (tanggal akhir eksklusif), cap Rp500.000, isu konkurensi kuota/idempotensi, dan anomali `sample-data.json`; menyusun rencana bertahap per commit. |
 
 ## Koreksi terhadap AI
 
