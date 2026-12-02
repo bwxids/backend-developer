@@ -17,6 +17,7 @@ cukup bagian yang penting.
 | 3 | Implementasi | "lanjut, pakai kolom terpakai. dan langsung commit dan push ketika selesai" | AI mengimplementasikan migrasi 002, `/insentif/validasi`, `/tagihan/{kode_bayar}/bayar` + idempotensi, test unit/handler/konkuren, dan DECISIONS.md. |
 | 4 | Verifikasi | "pgrun sudah READY, jalankan test" | Port 5434 ternyata kosong; AI memakai service PostgreSQL resmi (5433) yang akhirnya selesai terpasang. Semua test lulus, test konkuren diulang 10x stabil. `-race` tidak bisa (butuh cgo/gcc). |
 | 5 | Uji manual | "jalankan server dan coba endpoint dengan curl" | Migrasi + seed ke DB lokal, tambah program `DEMO10` (hanya di DB lokal, karena program contoh sudah kedaluwarsa per 2026-12-02); 13 skenario curl sesuai harapan: sukses, replay identik (NTPD sama), key dipakai, lunas, sudah dipakai WP, kedaluwarsa. |
+| 6 | Review | "review semua perubahan sebelum dikumpulkan" lalu "perbaiki nomor 1" | Review menemukan lock baris program ditahan lebih lama dari klaim D5; UPDATE kuota dipindah ke perintah terakhir sebelum commit dan D5 dikoreksi. |
 
 ## Koreksi terhadap AI
 

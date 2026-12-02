@@ -79,17 +79,19 @@ func (r *Repository) Simpan(ctx context.Context, p Pembayaran, npwpd, key, hash 
 	if err := tagihan.TandaiLunas(ctx, tx, p.KodeBayar); err != nil {
 		return err
 	}
-	if p.KodeInsentif != nil {
-		if err := insentif.Pakai(ctx, tx, *p.KodeInsentif, npwpd, p.KodeBayar); err != nil {
-			return err
-		}
-	}
 	_, err = tx.Exec(ctx, `
 		INSERT INTO pembayaran (ntpd, kode_bayar, kode_insentif, pokok, potongan, denda, total_bayar, dibayar_pada)
 		VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
 		p.NTPD, p.KodeBayar, p.KodeInsentif, p.Pokok, p.Potongan, p.Denda, p.TotalBayar, p.DibayarPada)
 	if err != nil {
 		return fmt.Errorf("insert pembayaran %s: %w", p.KodeBayar, err)
+	}
+	// Last before commit: the program row lock is held until commit, so take it as late as possible.
+	// shortcut: one counter row per program caps throughput at ~1/commit latency per program; shard the counter if peak load exceeds that.
+	if p.KodeInsentif != nil {
+		if err := insentif.Pakai(ctx, tx, *p.KodeInsentif, npwpd, p.KodeBayar); err != nil {
+			return err
+		}
 	}
 	if err := tx.Commit(ctx); err != nil {
 		return fmt.Errorf("commit pembayaran %s: %w", p.KodeBayar, err)

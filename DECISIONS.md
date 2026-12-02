@@ -44,7 +44,7 @@ bertentangan, atau tidak cocok dengan data. Satu entri per keputusan.
 - **Masalah:** §1 ribuan request per detik; §4 aturan 5–6 harus benar "dalam kondisi apa pun". Cek-lalu-tulis biasa rawan race.
 - **Opsi:** (a) `SELECT ... FOR UPDATE` baris program sepanjang transaksi; (b) kolom `terpakai` + `UPDATE ... SET terpakai = terpakai + 1 WHERE terpakai < kuota` (atomic) dan PK `(kode_insentif, npwpd)` di tabel `pemakaian_insentif`.
 - **Keputusan:** (b), lewat migrasi baru `002_pembayaran.sql` (kolom baru, kolom lama tidak diubah), plus `CHECK (terpakai <= kuota)` sebagai pengaman terakhir. Pengecekan tanpa lock tetap dijalankan dulu agar urutan error §7 terpenuhi; di dalam transaksi aturan yang sama dicek ulang secara atomic. Lunas dijaga dengan `UPDATE tagihan ... WHERE status = 'BELUM_BAYAR'`.
-- **Alasan:** lock baris program tetap ada tetapi hanya sesingkat satu UPDATE di akhir transaksi. Dibuktikan oleh test konkuren (15 pembayaran paralel, kuota 1 → tepat 1 sukses).
+- **Alasan:** dibanding (a), lock baris program diambil paling akhir (UPDATE `terpakai` adalah perintah terakhir sebelum commit), tetapi tetap ditahan sampai commit selesai. Akibatnya pembayaran berinsentif untuk program yang sama tetap antre di satu baris: throughput per program ≈ 1 / latensi commit. Jika beban puncak melewati itu, counter dipecah menjadi beberapa baris (shard) yang dijumlahkan saat cek kuota. Kebenaran kuota dibuktikan oleh test konkuren (15 pembayaran paralel, kuota 1 → tepat 1 sukses).
 - **Catatan:** `CHECK` membuat admin tidak bisa menurunkan `kuota` di bawah `terpakai` — itu disengaja.
 
 ### D6 — Idempotency-Key: urutan cek, arti "body sama", dan race retry
