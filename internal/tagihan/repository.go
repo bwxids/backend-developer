@@ -36,3 +36,19 @@ func (r *Repository) GetByKodeBayar(ctx context.Context, kodeBayar string) (Tagi
 	}
 	return t, nil
 }
+
+// TandaiLunas marks the bill paid inside tx. It returns ErrSudahLunas when
+// the bill is already paid, e.g. by a concurrent request; the caller must
+// roll back tx.
+func TandaiLunas(ctx context.Context, tx pgx.Tx, kodeBayar string) error {
+	tag, err := tx.Exec(ctx, `
+		UPDATE tagihan SET status = 'LUNAS'
+		WHERE kode_bayar = $1 AND status = 'BELUM_BAYAR'`, kodeBayar)
+	if err != nil {
+		return fmt.Errorf("tandai lunas tagihan %s: %w", kodeBayar, err)
+	}
+	if tag.RowsAffected() == 0 {
+		return ErrSudahLunas
+	}
+	return nil
+}

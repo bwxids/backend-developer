@@ -34,6 +34,7 @@ type Tagihan struct {
 var (
 	ErrKodeBayarTidakValid = apperr.New(apperr.Invalid, "VALIDASI_GAGAL", "Kode bayar harus 16 digit angka")
 	ErrTidakDitemukan      = apperr.New(apperr.NotFound, "TAGIHAN_TIDAK_DITEMUKAN", "Tagihan tidak ditemukan")
+	ErrSudahLunas          = apperr.New(apperr.Conflict, "TAGIHAN_SUDAH_LUNAS", "Tagihan sudah lunas")
 )
 
 var kodeBayarPattern = regexp.MustCompile(`^[0-9]{16}$`)
