@@ -79,6 +79,9 @@ func TestBayarWithInsentif(t *testing.T) {
 	if rec.Code != http.StatusCreated {
 		t.Fatalf("status = %d, body = %s", rec.Code, rec.Body)
 	}
+	if !strings.HasSuffix(rec.Body.String(), "}\n") {
+		t.Errorf("body must end with a newline like other endpoints: %q", rec.Body)
+	}
 	var got map[string]any
 	if err := json.Unmarshal(rec.Body.Bytes(), &got); err != nil {
 		t.Fatal(err)

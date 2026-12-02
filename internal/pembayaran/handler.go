@@ -163,6 +163,7 @@ func (h *Handler) proses(ctx context.Context, kodeBayar string, req bayarRequest
 	if err != nil {
 		return nil, fmt.Errorf("encode pembayaran %s: %w", kodeBayar, err)
 	}
+	body = append(body, '\n') // same trailing newline as httpx.WriteJSON
 	if err := h.repo.Simpan(ctx, p, t.NPWPD, key, hash, body); err != nil {
 		return nil, err
 	}
