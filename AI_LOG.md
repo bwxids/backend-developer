@@ -14,6 +14,7 @@ cukup bagian yang penting.
 | --- | --- | --- | --- |
 | 1 | Orientasi awal | `/ponytail lite` — "Baca ketentuan pada file README.md dan catat prompt penting dan koreksi yang saya lakukan terhadap anda di AI_LOG.md." | AI membaca README, AGENTS.md, DECISIONS.md; mengisi bagian Tools dan log ini. |
 | 2 | Perencanaan | "baca docs/requirements.md dan buat rencana implementasi" | AI membaca requirements + seluruh kode; menemukan bug `Program.Aktif` (tanggal akhir eksklusif), cap Rp500.000, isu konkurensi kuota/idempotensi, dan anomali `sample-data.json`; menyusun rencana bertahap per commit. |
+| 3 | Implementasi | "lanjut, pakai kolom terpakai. dan langsung commit dan push ketika selesai" | AI mengimplementasikan migrasi 002, `/insentif/validasi`, `/tagihan/{kode_bayar}/bayar` + idempotensi, test unit/handler/konkuren, dan DECISIONS.md. |
 
 ## Koreksi terhadap AI
 
@@ -22,4 +23,4 @@ kamu mengetahuinya serta memperbaikinya.
 
 | # | Apa yang salah dari AI | Bagaimana kamu tahu | Perbaikan |
 | --- | --- | --- | --- |
-| 1 | | | |
+| 1 | AI hendak menulis kode tanpa bisa menjalankan test (Go/Docker/PostgreSQL tidak terpasang), padahal AGENTS.md mewajibkan test hijau sebelum commit | AI bertanya; saya pilih instal toolchain via winget | Go dipasang; installer PostgreSQL tersangkut, test DB dijalankan setelah database tersedia |
